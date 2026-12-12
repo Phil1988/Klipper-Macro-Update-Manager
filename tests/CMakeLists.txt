@@ -42,12 +42,20 @@ kmm_add_qt_test(kmm-manifest-manager-test
     SOURCES
         manifest_manager_test.cpp
         ${CMAKE_SOURCE_DIR}/src/core/ManifestManager.cpp
+        ${CMAKE_SOURCE_DIR}/src/core/MacroText.cpp
+)
+
+kmm_add_qt_test(kmm-macro-text-test
+    SOURCES
+        macro_text_test.cpp
+        ${CMAKE_SOURCE_DIR}/src/core/MacroText.cpp
 )
 
 kmm_add_qt_test(kmm-import-export-test
     SOURCES
         import_export_test.cpp
         ${CMAKE_SOURCE_DIR}/src/core/ImportExport.cpp
+        ${CMAKE_SOURCE_DIR}/src/core/MacroText.cpp
 )
 
 kmm_add_qt_test(kmm-database-test

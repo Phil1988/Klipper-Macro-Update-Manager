@@ -208,10 +208,12 @@ jobs:
           # App-local runtime: a fresh Windows has no VC++ redistributable.
           $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
           $vs = & $vswhere -latest -property installationPath
-          $crt = Get-ChildItem -Path (Join-Path $vs 'VC/Redist/MSVC/*/x64') -Directory -Filter 'Microsoft.VC*.CRT' |
+          $crt = Get-ChildItem -Path (Join-Path $vs 'VC/Redist/MSVC') -Recurse -Filter 'vcruntime140.dll' |
+            Where-Object { $_.FullName -match '[\\/]x64[\\/]Microsoft\.VC\d+\.CRT[\\/]' } |
             Sort-Object FullName | Select-Object -Last 1
           if (-not $crt) { throw "Could not find the MSVC runtime under $vs" }
-          Get-ChildItem -Path $crt.FullName -Filter '*.dll' | Copy-Item -Force -Destination install/bin/
+          Write-Host "MSVC runtime from $($crt.DirectoryName)"
+          Get-ChildItem -Path $crt.DirectoryName -Filter '*.dll' | Copy-Item -Force -Destination install/bin/
 
       - name: Assemble portable layout
         run: |

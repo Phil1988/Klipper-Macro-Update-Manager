@@ -5,11 +5,13 @@
 
 #include <QContextMenuEvent>
 #include <QDropEvent>
+#include <QEvent>
 #include <QHeaderView>
 #include <QInputDialog>
 #include <QKeyEvent>
 #include <QMenu>
 #include <QMessageBox>
+#include <QPalette>
 
 namespace kmm {
 
@@ -35,6 +37,7 @@ ProjectExplorer::ProjectExplorer(ProjectManager& pm, QWidget* parent)
     setHeaderLabel("Projects / Categories / Macros");
     setRootIsDecorated(true);
     setAlternatingRowColors(true);
+    applyRowColors();
     header()->setStretchLastSection(true);
     setSelectionMode(QAbstractItemView::SingleSelection);
     setDragEnabled(true);
@@ -61,6 +64,24 @@ ProjectExplorer::ProjectExplorer(ProjectManager& pm, QWidget* parent)
 
 ProjectExplorer::Kind ProjectExplorer::kindOf(const QTreeWidgetItem* item) {
     return static_cast<Kind>(item->data(0, ROLE_KIND).toInt());
+}
+
+/// Every other row a neutral grey just a shade lighter than the background. The Windows
+/// style tints the alternate rows blue, which reads like a selection.
+void ProjectExplorer::applyRowColors() {
+    QPalette pal = palette();
+    const int base = pal.color(QPalette::Base).lightness();
+    const int alternate = base < 128 ? qMin(255, base + 10) : qMax(0, base - 10);
+    for (auto group : {QPalette::Active, QPalette::Inactive, QPalette::Disabled})
+        pal.setColor(group, QPalette::AlternateBase, QColor::fromHsl(0, 0, alternate));
+    setPalette(pal);
+}
+
+void ProjectExplorer::changeEvent(QEvent* event) {
+    QTreeWidget::changeEvent(event);
+    // Follow a light/dark switch; PaletteChange itself would loop through setPalette.
+    if (event->type() == QEvent::ApplicationPaletteChange || event->type() == QEvent::ThemeChange)
+        applyRowColors();
 }
 
 void ProjectExplorer::refresh() {

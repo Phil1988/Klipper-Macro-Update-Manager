@@ -34,6 +34,7 @@ class ProjectExplorer : public QTreeWidget {
     void dropEvent(QDropEvent* event) override;
     void keyPressEvent(QKeyEvent* event) override;
     void contextMenuEvent(QContextMenuEvent* event) override;
+    void changeEvent(QEvent* event) override;
 
   private slots:
     void onItemClicked(QTreeWidgetItem* item, int column);
@@ -50,6 +51,7 @@ class ProjectExplorer : public QTreeWidget {
     };
 
     static Kind kindOf(const QTreeWidgetItem* item);
+    void applyRowColors();
     std::optional<Target> dropTarget(QDropEvent* event) const;
 
     void newCategory(const QString& placeBefore = {});

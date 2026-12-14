@@ -75,16 +75,18 @@ void ProjectExplorer::applyRowColors() {
     QPalette pal = palette();
     const int base = pal.color(QPalette::Base).lightness();
     const bool dark = base < 128;
-    const QColor alternate = QColor::fromHsl(0, 0, dark ? qMin(255, base + 18) : qMax(0, base - 14));
+    const QColor alternate =
+        QColor::fromHsl(0, 0, dark ? qMin(255, base + 18) : qMax(0, base - 14));
     const QColor hover = QColor::fromHsl(0, 0, dark ? qMin(255, base + 48) : qMax(0, base - 36));
     for (auto group : {QPalette::Active, QPalette::Inactive, QPalette::Disabled})
         pal.setColor(group, QPalette::AlternateBase, alternate);
     setPalette(pal);
-    setStyleSheet(QString("QTreeView { alternate-background-color: %1; }"
-                          "QTreeView::item:hover { background-color: %2; }"
-                          "QTreeView::item:selected, QTreeView::item:selected:hover {"
-                          " background-color: palette(highlight); color: palette(highlighted-text); }")
-                      .arg(alternate.name(), hover.name()));
+    setStyleSheet(
+        QString("QTreeView { alternate-background-color: %1; }"
+                "QTreeView::item:hover { background-color: %2; }"
+                "QTreeView::item:selected, QTreeView::item:selected:hover {"
+                " background-color: palette(highlight); color: palette(highlighted-text); }")
+            .arg(alternate.name(), hover.name()));
 }
 
 void ProjectExplorer::changeEvent(QEvent* event) {
@@ -165,7 +167,8 @@ void ProjectExplorer::refresh() {
 
         for (int i = 0; i < projItem->childCount(); ++i) {
             auto* catItem = projItem->child(i);
-            catItem->setText(0, QString("%1  (%2)").arg(catItem->text(0)).arg(catItem->childCount()));
+            catItem->setText(0,
+                             QString("%1  (%2)").arg(catItem->text(0)).arg(catItem->childCount()));
             const QString key = catItem->data(0, ROLE_KEY).toString();
             catItem->setExpanded(!m_collapsed.contains(key));
             if (!selectedMacro && key == selectedKey)
@@ -368,12 +371,12 @@ void ProjectExplorer::afterChange(std::optional<int> selectMacro, const QString&
     QTreeWidgetItemIterator it(this);
     for (; *it; ++it) {
         QTreeWidgetItem* item = *it;
-        const bool match =
-            selectMacro ? (kindOf(item) == Kind::Macro &&
-                           item->data(0, ROLE_MACRO_ID).toInt() == *selectMacro)
-                        : (kindOf(item) == Kind::Category &&
-                           item->data(0, ROLE_PROJECT_ID).toInt() == projectId &&
-                           item->data(0, ROLE_CATEGORY).toString() == selectCategory);
+        const bool match = selectMacro
+                               ? (kindOf(item) == Kind::Macro &&
+                                  item->data(0, ROLE_MACRO_ID).toInt() == *selectMacro)
+                               : (kindOf(item) == Kind::Category &&
+                                  item->data(0, ROLE_PROJECT_ID).toInt() == projectId &&
+                                  item->data(0, ROLE_CATEGORY).toString() == selectCategory);
         if (match) {
             setCurrentItem(item);
             scrollToItem(item);

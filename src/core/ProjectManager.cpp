@@ -412,11 +412,11 @@ void ProjectManager::placeMacros(const QList<QPair<int, QString>>& macrosInOrder
         for (const auto& [macroId, category] : macrosInOrder) {
             addCategory(category);
             // category changes count as a modification, a new position does not
-            auto* stmt = prepare(m_db.handle(),
-                                 "UPDATE macros SET sort_order=?,"
-                                 " modified_at=CASE WHEN COALESCE(TRIM(category),'')=?"
-                                 "  THEN modified_at ELSE CURRENT_TIMESTAMP END,"
-                                 " category=NULLIF(?, '') WHERE id=?");
+            auto* stmt =
+                prepare(m_db.handle(), "UPDATE macros SET sort_order=?,"
+                                       " modified_at=CASE WHEN COALESCE(TRIM(category),'')=?"
+                                       "  THEN modified_at ELSE CURRENT_TIMESTAMP END,"
+                                       " category=NULLIF(?, '') WHERE id=?");
             bindInt(stmt, 1, order++);
             bindText(stmt, 2, category.trimmed());
             bindText(stmt, 3, category.trimmed());
@@ -440,13 +440,12 @@ void ProjectManager::setMinFreedi(int macroId, const QString& minFreedi) {
     sqlite3_finalize(stmt);
 }
 
-void ProjectManager::setPublishedState(int macroId, const QString& checksum,
-                                       const QString& version,
+void ProjectManager::setPublishedState(int macroId, const QString& checksum, const QString& version,
                                        const QStringList& previousChecksums,
                                        const QString& minFreedi) {
-    auto* stmt = prepare(m_db.handle(),
-                         "UPDATE macros SET published_checksum=?, published_version=?,"
-                         " previous_checksums=?, min_freedi=NULLIF(?, '') WHERE id=?");
+    auto* stmt =
+        prepare(m_db.handle(), "UPDATE macros SET published_checksum=?, published_version=?,"
+                               " previous_checksums=?, min_freedi=NULLIF(?, '') WHERE id=?");
     bindText(stmt, 1, checksum);
     bindText(stmt, 2, version);
     bindText(stmt, 3, previousChecksums.join('\n'));

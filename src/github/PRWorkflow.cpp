@@ -528,10 +528,9 @@ int PRWorkflow::syncFromRemote(ProgressCallback progress) {
                 if (existingMacroId == -1) {
                     // Create new macro
                     try {
-                        existingMacroId = m_pm.createMacro(projectId, entry.macroName,
-                                                           macroContent, entry.sourceFile,
-                                                           entry.category, entry.description,
-                                                           entry.version);
+                        existingMacroId = m_pm.createMacro(projectId, entry.macroName, macroContent,
+                                                           entry.sourceFile, entry.category,
+                                                           entry.description, entry.version);
                         ++syncedCount;
                     } catch (const std::exception& e) {
                         // Skip if macro creation fails (e.g., duplicate)
@@ -542,9 +541,8 @@ int PRWorkflow::syncFromRemote(ProgressCallback progress) {
                     m_pm.updateMacro(existingMacroId, macroContent, entry.sourceFile,
                                      entry.category, entry.description, entry.version);
                 }
-                const QString repoChecksum = entry.checksum.isEmpty()
-                                                 ? macro_text::checksum(macroContent)
-                                                 : entry.checksum;
+                const QString repoChecksum =
+                    entry.checksum.isEmpty() ? macro_text::checksum(macroContent) : entry.checksum;
                 m_pm.setPublishedState(existingMacroId, repoChecksum, entry.version,
                                        entry.previousChecksums, entry.minFreedi);
                 placement.append({existingMacroId, entry.category});

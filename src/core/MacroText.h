@@ -32,9 +32,9 @@ QString kindOf(const QString& text);
 struct Section {
     QString kind;
     QString name;
-    QString category; ///< title of the banner above it, empty without one
+    QString category;    ///< title of the banner above it, empty without one
     QString description; ///< first line of its own comment block, without '#'
-    QString text; ///< the section as it stands in the file, ending with \n
+    QString text;        ///< the section as it stands in the file, ending with \n
 };
 
 /// Split a macros.cfg into its macros, in file order.

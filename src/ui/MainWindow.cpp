@@ -13,7 +13,6 @@
 #include "ui/dialogs/TemplateSelectionDialog.h"
 
 #include <QAction>
-#include <QTimer>
 #include <QApplication>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -29,6 +28,7 @@
 #include <QStyle>
 #include <QTextCursor>
 #include <QThread>
+#include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
 #include <functional>

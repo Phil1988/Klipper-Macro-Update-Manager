@@ -5,7 +5,6 @@
 #include <QComboBox>
 #include <QLabel>
 #include <QLineEdit>
-#include <QLineEdit>
 #include <QPushButton>
 #include <QStringList>
 #include <QTextEdit>

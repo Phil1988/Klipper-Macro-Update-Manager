@@ -5,7 +5,6 @@
 #include "core/MacroText.h"
 
 #include <QDir>
-#include <algorithm>
 #include <QFile>
 #include <QFileInfo>
 #include <QJsonArray>
@@ -13,6 +12,7 @@
 #include <QJsonObject>
 #include <QRegularExpression>
 #include <QTextStream>
+#include <algorithm>
 #include <map>
 
 namespace kmm {

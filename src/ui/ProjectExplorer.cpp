@@ -66,15 +66,25 @@ ProjectExplorer::Kind ProjectExplorer::kindOf(const QTreeWidgetItem* item) {
     return static_cast<Kind>(item->data(0, ROLE_KIND).toInt());
 }
 
-/// Every other row a neutral grey just a shade lighter than the background. The Windows
-/// style tints the alternate rows blue, which reads like a selection.
+/// Every other row a neutral grey a little lighter than the background, and the row under the
+/// mouse clearly lighter still (in a light theme: darker). The Windows style tints the
+/// alternate rows blue, which reads like a selection, and its hover tint is hard to see.
+/// Hover and selection go through the style sheet because the native style paints them on top
+/// of the palette; the selection keeps the palette's highlight.
 void ProjectExplorer::applyRowColors() {
     QPalette pal = palette();
     const int base = pal.color(QPalette::Base).lightness();
-    const int alternate = base < 128 ? qMin(255, base + 10) : qMax(0, base - 10);
+    const bool dark = base < 128;
+    const QColor alternate = QColor::fromHsl(0, 0, dark ? qMin(255, base + 18) : qMax(0, base - 14));
+    const QColor hover = QColor::fromHsl(0, 0, dark ? qMin(255, base + 48) : qMax(0, base - 36));
     for (auto group : {QPalette::Active, QPalette::Inactive, QPalette::Disabled})
-        pal.setColor(group, QPalette::AlternateBase, QColor::fromHsl(0, 0, alternate));
+        pal.setColor(group, QPalette::AlternateBase, alternate);
     setPalette(pal);
+    setStyleSheet(QString("QTreeView { alternate-background-color: %1; }"
+                          "QTreeView::item:hover { background-color: %2; }"
+                          "QTreeView::item:selected, QTreeView::item:selected:hover {"
+                          " background-color: palette(highlight); color: palette(highlighted-text); }")
+                      .arg(alternate.name(), hover.name()));
 }
 
 void ProjectExplorer::changeEvent(QEvent* event) {
